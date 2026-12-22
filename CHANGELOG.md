@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-22)
 
 Compact Disc Archive's first public version includes a Windows 11 x64
 desktop app and the `cda` command for Linux x86-64.

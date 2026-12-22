@@ -20,7 +20,7 @@ Under **Assets**, choose the package for your system. The source code
 downloads are for developers. If a package is unavailable, you can
 [try a development build](#development-builds).
 
-- **Windows 11 x64** users can download the Windows ZIP and follow the steps below.
+- **Windows 11 x64** users can download the unsigned Windows ZIP and follow the steps below.
 - **Linux x86-64** users need the tarball and `SHA256SUMS` together.
   Follow [Linux terminal setup](#linux-terminal-setup), then return to
   [Prepare your files](#prepare-your-files).

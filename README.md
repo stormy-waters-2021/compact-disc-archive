@@ -9,10 +9,10 @@ Compact Disc Lossless Archive Set (CDLAS) for multiple discs.
 
 [GitHub Releases](https://github.com/stormy-waters-2021/compact-disc-archive/releases) · [User guide](docs/GUIDE.md) · [Technical documentation](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md)
 
-Choose Compact Disc Archive for Windows 11 x64 or Linux x86-64. On Linux,
-[set up the terminal](docs/GUIDE.md#linux-terminal-setup) to run
-`cda`. If your platform has no release yet, see
-[development builds](docs/GUIDE.md#development-builds).
+[Download Compact Disc Archive 1.0.0](https://github.com/stormy-waters-2021/compact-disc-archive/releases/tag/v1.0.0).
+Choose the unsigned ZIP for [Windows 11 x64](docs/GUIDE.md#windows-desktop-setup)
+or the tarball and `SHA256SUMS` for [Linux x86-64](docs/GUIDE.md#linux-terminal-setup).
+The Linux command is `cda`.
 
 ![Windows Archive shows Original, the Balanced preset, Game.cdla and the verified result.](docs/screenshots/windows-archive.png)
 
