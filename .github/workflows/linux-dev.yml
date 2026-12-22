@@ -1,0 +1,39 @@
+name: Linux development build
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select stable Rust
+        run: |
+          rustup default stable
+          rustup component add rust-docs
+      - name: Package Linux x86-64 and test the extracted CLI
+        id: build
+        run: python3 linux/package.py
+      - name: Test the distribution on clean Ubuntu 24.04
+        env:
+          PACKAGE: ${{ steps.build.outputs.directory }}
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --volume "$PACKAGE:/package:ro" \
+            --volume "$PWD/linux:/check/linux:ro" \
+            --volume "$PWD/tests/fixtures:/check/tests/fixtures:ro" \
+            --workdir /check ubuntu:24.04 bash linux/test-package.sh /package
+      - name: Upload tested tarball and checksum
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.directory }}
+          if-no-files-found: error
+          retention-days: 14

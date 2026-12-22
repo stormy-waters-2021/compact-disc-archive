@@ -1,0 +1,5 @@
+linux/*.sh text eol=lf
+tests/fixtures/*.cdla binary
+tests/fixtures/*.cdlas binary
+tests/fixtures/*.cdlap binary
+tests/fixtures/*.tar.zst binary

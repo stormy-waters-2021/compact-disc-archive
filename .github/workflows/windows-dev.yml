@@ -1,0 +1,34 @@
+name: Windows development build
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Select stable Rust
+        run: |
+          rustup default stable
+          rustup component add rust-docs
+      - name: Package Windows x64 and test the extracted app
+        id: build
+        shell: powershell
+        run: .\desktop\build.ps1 -Package
+      - name: Upload tested ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.build.outputs.package }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,5 @@
+{
+    // Keep DLLs loaded by rust-analyzer separate from normal Cargo builds on Windows.
+    "rust-analyzer.cargo.targetDir": true,
+    "rust-analyzer.cargo.extraArgs": ["--locked"]
+}

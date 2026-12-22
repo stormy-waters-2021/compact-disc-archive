@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <RootNamespace>CompactDiscArchive</RootNamespace>
+    <AssemblyName>Compact Disc Archive</AssemblyName>
+    <PackageId>CompactDiscArchive</PackageId>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <AssemblyTitle>Compact Disc Archive</AssemblyTitle>
+    <Product>Compact Disc Archive</Product>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- WinUI includes loose project files in the self-extracting runtime. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);*.ps1;packages.lock.json;README.txt;bridge/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <!-- Keep the portable smoke test independent of the build tree. -->
+    <EmbeddedResource Include="../tests/fixtures/one.cdla;../tests/fixtures/pair.cdlas;../tests/fixtures/single.cdlap;../tests/fixtures/discs.dat"
+                      LogicalName="Smoke.%(Filename)%(Extension)" />
+    <Content Include="../target/$(Configuration)/cda_desktop.dll" Link="cda_desktop.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Condition="'$(PortableVCRuntime)' != ''" Include="$(PortableVCRuntime)" Link="vcruntime140.dll" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <!-- Single-file WinUI embeds the compiled XAML in the bundled resource index. -->
+  <Target Name="PublishWinUIResources" AfterTargets="Publish" Condition="'$(PublishSingleFile)' != 'true'">
+    <ItemGroup>
+      <AppResources Include="$(TargetDir)*.xbf;$(TargetDir)$(AssemblyName).pri" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AppResources)" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>

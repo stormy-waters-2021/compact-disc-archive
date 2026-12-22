@@ -1,0 +1,45 @@
+name: Test
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable
+      - run: rustup default stable
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo test --locked --example cdla_vfs
+      - run: cmake -S sdk -B target/sdk-build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build target/sdk-build --config Release
+      - run: ctest --test-dir target/sdk-build -C Release --output-on-failure
+      - run: cmake --install target/sdk-build --config Release --prefix target/sdk
+      - run: cmake -S target/sdk/examples -B target/sdk-client -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build target/sdk-client --config Release
+      - run: ctest --test-dir target/sdk-client -C Release --output-on-failure
+      - name: Test the preview queue and refill timing
+        if: runner.os != 'Windows'
+        run: |
+          c++ -std=c++17 -Wall -Wextra -Werror tools/tests/retro_audio_queue.cpp -o target/retro_audio_queue
+          ./target/retro_audio_queue
+      - name: Test the preview queue and timing logs on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -SkipAutomaticLocation
+          cl.exe /nologo /std:c++17 /W4 /WX /EHsc /O2 /Fo.\target\retro_audio_queue.obj /Fe.\target\retro_audio_queue.exe tools\tests\retro_audio_queue.cpp
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\target\retro_audio_queue.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\tools\tests\test_preview_timing.ps1

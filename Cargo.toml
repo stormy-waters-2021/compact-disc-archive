@@ -1,0 +1,52 @@
+[workspace]
+members = ["desktop/bridge", "sdk"]
+default-members = ["."]
+resolver = "3"
+
+[package]
+name = "cda"
+license = "Apache-2.0"
+description = "Compact Disc Archive — preserve and verify disc images and optional multi-disc sets."
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[features]
+chd-bench = ["dep:libchdman-rs"]
+
+# Use CMake Release for libFLAC even in development. Debug links the MSVC
+# debug CRT and RelWithDebInfo prints internal predictor diagnostics.
+[profile.dev.package.libflac-sys]
+opt-level = 3
+debug = false
+
+[[example]]
+name = "compare"
+required-features = ["chd-bench"]
+
+[[example]]
+name = "scan"
+required-features = ["chd-bench"]
+
+[[example]]
+name = "cdla_vfs"
+crate-type = ["cdylib"]
+
+[dependencies]
+libchdman-rs = { version = "=0.289.7", optional = true }
+libflac-sys = { version = "0.3.4", default-features = false, features = ["build-flac"] }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "encoder"] }
+md-5 = "0.10"
+roxmltree = "0.20"
+rusty_flac = "0.5.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+tempfile = "3"
+zstd = "0.13"
+tar = { version = "0.4", default-features = false }
+ctrlc = "3.4"

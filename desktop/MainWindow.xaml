@@ -1,0 +1,200 @@
+<Window x:Class="CompactDiscArchive.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Compact Disc Archive">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <Grid x:Name="Root" RowDefinitions="Auto,*">
+        <Grid.Resources>
+            <!-- Each size needs its own Path geometry. -->
+            <ControlTemplate x:Key="DiscMark" TargetType="ContentControl">
+                <Path Fill="{ThemeResource AccentTextFillColorPrimaryBrush}" Stretch="Uniform"
+                      Data="M 13,27 A 13,13 0 1 1 27,13 L 23,17 A 8,8 0 0 0 14,26 Z
+                            M 11,14 A 3,3 0 1 0 17,14 A 3,3 0 1 0 11,14 Z
+                            M 4,13 A 10,10 0 0 1 11,4.5 L 12,8 A 6.3,6.3 0 0 0 7.7,13 Z
+                            M 16,23 L 18.5,20.5 L 22,24 L 29.5,16.5 L 32,19 L 22,29 Z" />
+            </ControlTemplate>
+        </Grid.Resources>
+        <TitleBar x:Name="AppTitle" Title="Compact Disc Archive">
+            <TitleBar.LeftHeader>
+                <ContentControl Template="{StaticResource DiscMark}" Width="20" Height="20" Margin="14,0,0,0"
+                                IsTabStop="False" IsHitTestVisible="False" />
+            </TitleBar.LeftHeader>
+        </TitleBar>
+        <NavigationView Grid.Row="1" x:Name="Navigation" x:FieldModifier="internal" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" OpenPaneLength="236" ExpandedModeThresholdWidth="860" IsTitleBarAutoPaddingEnabled="False">
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="SettingsItem" Content="Settings" Icon="Setting" Tag="settings" />
+            </NavigationView.FooterMenuItems>
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Archive" Tag="archive" Icon="Save" />
+                <NavigationViewItem Content="Verify" Tag="verify" Icon="Accept" />
+                <NavigationViewItem Content="Extract" Tag="extract" Icon="Folder" />
+                <NavigationViewItem Content="Batch" Tag="batch" Icon="List" />
+                <NavigationViewItemSeparator />
+                <NavigationViewItem Content="Protection" Tag="protection" Icon="Permissions" />
+                <NavigationViewItem Content="Recover" Tag="recover" Icon="Repair" />
+                <NavigationViewItemSeparator />
+                <NavigationViewItem Content="Analyze" Tag="analyze" Icon="Find" />
+            </NavigationView.MenuItems>
+            <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                          HorizontalContentAlignment="Stretch">
+                <!-- Size the form column from the viewport, independent of field and hint text. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="840" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Padding="28,22,28,32" Spacing="16">
+                        <StackPanel Spacing="6">
+                            <TextBlock x:Name="Heading" Style="{ThemeResource TitleTextBlockStyle}" />
+                            <SelectorBar x:Name="ProtectionTabs" x:FieldModifier="internal" Visibility="Collapsed"
+                                         AutomationProperties.Name="Protection operation">
+                                <SelectorBarItem Text="Protect" Tag="protect" />
+                                <SelectorBarItem Text="Check Protection" Tag="check-protection" />
+                            </SelectorBar>
+                            <TextBlock x:Name="Hint" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="AccuracyWarning" x:FieldModifier="internal" Visibility="Collapsed"
+                                       Text="A match cannot establish original dump accuracy." FontWeight="Bold" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ComboBox x:Name="Appearance" x:FieldModifier="internal" Header="Appearance" MinWidth="180" Visibility="Collapsed">
+                            <x:String>System default</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </ComboBox>
+                        <StackPanel x:Name="About" x:FieldModifier="internal" Visibility="Collapsed" Spacing="10" Margin="0,8,0,0">
+                            <TextBlock Text="About" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                            <StackPanel Spacing="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                    <ContentControl Template="{StaticResource DiscMark}" Width="48" Height="48" IsTabStop="False" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="Compact Disc Archive" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="AppVersion" x:FieldModifier="internal" IsTextSelectionEnabled="True"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="The archive formats are experimental. Keep your original files." TextWrapping="Wrap" />
+                                <TextBlock Text="Apache License, Version 2.0. The Windows ZIP includes LICENSE.txt and third-party notices in the Licenses folder."
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                        <ContentControl x:Name="Fields" x:FieldModifier="internal" HorizontalContentAlignment="Stretch">
+                            <StackPanel Spacing="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                                <StackPanel x:Name="BatchPanel" Visibility="Collapsed" Spacing="8">
+                                    <ComboBox x:Name="BatchMode" x:FieldModifier="internal" Header="Operation" SelectedIndex="0" MinWidth="180">
+                                        <x:String>Archive</x:String>
+                                        <x:String>Verify</x:String>
+                                        <x:String>Extract</x:String>
+                                    </ComboBox>
+                                    <TextBox x:Name="BatchInputs" x:FieldModifier="internal" AccessKey="I" AcceptsReturn="True"
+                                             Header="Inputs (one path per line)" MinHeight="100" MaxHeight="180"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Content="Add Files…" Click="AddBatchFiles" />
+                                        <Button x:Name="BatchFolders" Content="Add Folders…" Click="AddBatchFolders" />
+                                        <TextBlock x:Name="BatchCount" x:FieldModifier="internal" Text="0 inputs"
+                                                   VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel x:Name="BundlePanel" x:FieldModifier="internal" Spacing="8" Visibility="Collapsed">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="Source Discs" VerticalAlignment="Center" />
+                                        <DropDownButton x:Name="AddSources" x:FieldModifier="internal" Content="Add" AccessKey="I"
+                                                        AutomationProperties.Name="Add source discs">
+                                            <DropDownButton.Flyout>
+                                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                                    <MenuFlyoutItem Text="Files…" AccessKey="I" Click="BrowseDiscs" />
+                                                    <MenuFlyoutItem Text="Folders…" AccessKey="F" Click="BrowseDiscFolder" />
+                                                </MenuFlyout>
+                                            </DropDownButton.Flyout>
+                                        </DropDownButton>
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                               Text="Add disc folders or .cdla archives. Selecting a .cue or .bin file adds its entire folder. Ctrl+click to select multiple items." />
+                                    <StackPanel x:Name="OrderControls" Visibility="Collapsed" Orientation="Horizontal" Spacing="16">
+                                        <TextBlock Text="Disc Order" VerticalAlignment="Center" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                        <CheckBox x:Name="KeepInputOrder" x:FieldModifier="internal"
+                                                  Content="Keep input order" Click="OrderModeChanged" />
+                                    </StackPanel>
+                                    <Grid x:Name="OrderMessage" ColumnDefinitions="Auto,*" Visibility="Collapsed">
+                                        <FontIcon x:Name="OrderWarning" x:FieldModifier="internal" Visibility="Collapsed"
+                                                  Glyph="&#xE7BA;" FontSize="16" Margin="0,2,8,0" VerticalAlignment="Top"
+                                                  Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                  AutomationProperties.AccessibilityView="Raw" />
+                                        <TextBlock Grid.Column="1" x:Name="OrderNote" x:FieldModifier="internal" TextWrapping="Wrap"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </Grid>
+                                    <ListBox x:Name="DiscList" x:FieldModifier="internal" MinHeight="90" MaxHeight="180"
+                                             AutomationProperties.Name="Source Discs" SelectionChanged="DiscSelectionChanged"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                                    <TextBlock x:Name="SelectedPath" TextWrapping="Wrap" IsTextSelectionEnabled="True"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button x:Name="MoveUp" Visibility="Collapsed" Content="Move Up" Click="MoveDiscUp" IsEnabled="False" />
+                                        <Button x:Name="MoveDown" Visibility="Collapsed" Content="Move Down" Click="MoveDiscDown" IsEnabled="False" />
+                                        <Button x:Name="Remove" Content="Remove" Click="RemoveDisc" IsEnabled="False" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Grid x:Name="SourceRow" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <TextBox x:Name="Source" x:FieldModifier="internal" AccessKey="I" PlaceholderText="Select or paste a path" />
+                                    <Button Grid.Column="1" VerticalAlignment="Bottom" Content="Browse…" Click="BrowseInput" AutomationProperties.Name="Browse input" />
+                                </Grid>
+                                <TextBox x:Name="DiscNumber" x:FieldModifier="internal" Header="Disc Number (optional)"
+                                         PlaceholderText="All discs" Description="Enter a number starting at 1, or leave blank for the whole set."
+                                         InputScope="Number" AccessKey="N" Visibility="Collapsed" />
+                                <Grid x:Name="ProtectionFileRow" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <TextBox x:Name="ProtectionFile" x:FieldModifier="internal" Header="Protection File (.cdlap)" AccessKey="P" />
+                                    <Button Grid.Column="1" VerticalAlignment="Bottom" Content="Browse…" Click="BrowseProtectionFile" AutomationProperties.Name="Browse Protection File" />
+                                </Grid>
+                                <Grid x:Name="OutputRow" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <TextBox x:Name="Output" x:FieldModifier="internal" AccessKey="O" />
+                                    <Button Grid.Column="1" VerticalAlignment="Bottom" Content="Browse…" Click="BrowseOutput" AutomationProperties.Name="Browse destination" />
+                                </Grid>
+                                <ComboBox x:Name="Preset" x:FieldModifier="internal" Header="Compression" SelectedIndex="1" MinWidth="180">
+                                    <x:String>Fast</x:String>
+                                    <x:String>Balanced</x:String>
+                                    <x:String>Maximum</x:String>
+                                </ComboBox>
+                                <StackPanel x:Name="ParityOptions" x:FieldModifier="internal" Spacing="4">
+                                    <ComboBox x:Name="ProtectionLevel" x:FieldModifier="internal" Header="Protection Level" SelectedIndex="0" MinWidth="180">
+                                        <x:String>Single parity</x:String>
+                                        <x:String>Double parity</x:String>
+                                    </ComboBox>
+                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                                               Text="Single parity repairs one damaged 256 KiB piece per 16 MiB group. Double parity repairs up to two." />
+                                </StackPanel>
+                                <ContentControl x:Name="DatRow" HorizontalContentAlignment="Stretch">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <TextBox x:Name="Dat" x:FieldModifier="internal" Header="Redump DAT" PlaceholderText="Local .dat or .xml file" AccessKey="D" />
+                                        <Button Grid.Column="1" VerticalAlignment="Bottom" Content="Browse…" Click="BrowseDat" AutomationProperties.Name="Browse catalog" />
+                                    </Grid>
+                                </ContentControl>
+                                <CheckBox x:Name="SkipDatCheck" x:FieldModifier="internal" Content="Skip the Redump DAT Check (still verify SHA-256 checksums)" />
+                            </StackPanel>
+                        </ContentControl>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Button x:Name="Start" x:FieldModifier="internal" Style="{StaticResource AccentButtonStyle}" Click="StartClicked" MinWidth="112" AccessKey="R">
+                                <Button.KeyboardAccelerators>
+                                    <KeyboardAccelerator Key="Enter" Modifiers="Control" />
+                                </Button.KeyboardAccelerators>
+                            </Button>
+                            <Button x:Name="Cancel" x:FieldModifier="internal" Content="Cancel" Click="CancelClicked" Visibility="Collapsed" />
+                        </StackPanel>
+                        <Grid x:Name="Activity" Visibility="Collapsed" ColumnDefinitions="*,64" RowDefinitions="Auto,8" RowSpacing="8">
+                            <TextBlock x:Name="StageLabel" TextWrapping="Wrap" VerticalAlignment="Center"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <ProgressRing x:Name="Spinner" Grid.Column="1" Width="22" Height="22"
+                                          IsActive="False" HorizontalAlignment="Right" />
+                            <TextBlock x:Name="Percent" Grid.Column="1" TextAlignment="Right" VerticalAlignment="Center"
+                                       FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" />
+                            <ProgressBar x:Name="Progress" Grid.Row="1" Grid.ColumnSpan="2" Maximum="1"
+                                         AutomationProperties.Name="Operation progress" />
+                        </Grid>
+                        <InfoBar x:Name="Status" x:FieldModifier="internal" IsClosable="False">
+                            <TextBlock x:Name="Report" x:FieldModifier="internal" Margin="0,-10,0,14" LineHeight="22"
+                                TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        </InfoBar>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </NavigationView>
+    </Grid>
+</Window>
