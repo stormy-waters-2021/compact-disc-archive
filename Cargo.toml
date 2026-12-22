@@ -41,7 +41,7 @@ crc32fast = "1"
 lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "encoder"] }
 md-5 = "0.10"
 roxmltree = "0.20"
-rusty_flac = "0.5.2"
+rusty_flac = "0.6.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha1 = "0.10"
