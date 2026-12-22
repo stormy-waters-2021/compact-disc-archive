@@ -489,9 +489,9 @@ dependencies = [
 
 [[package]]
 name = "rusty_flac"
-version = "0.5.2"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8772fd8e55385dc7104fa6fc62b7fd11905bb596c8ee9e76b8236f2e3cd5a0d"
+checksum = "f0d8f6f9a8eb53a56be0b66d0843c89e47fde739266fe224ad2777b504d84f91"
 
 [[package]]
 name = "serde"
