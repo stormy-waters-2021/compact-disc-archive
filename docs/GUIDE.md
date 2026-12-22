@@ -1,7 +1,7 @@
 # Compact Disc Archive user guide for Windows desktop and Linux CLI
 
 [Downloads](#setup) · [Windows setup](#windows-desktop-setup) · [Linux setup](#linux-terminal-setup) ·
-[Archive](#1-archive) · [Verify](#2-verify) · [Extract](#3-extract) ·
+[Player](PLAYER.md) · [Archive](#1-archive) · [Verify](#2-verify) · [Extract](#3-extract) ·
 [Progress](#progress-and-cancellation) · [Presets](#compression-presets) · [Without a DAT](#without-a-dat) ·
 [Sets](#multi-disc-games) · [Batch](#batch-processing) ·
 [Recovery](#optional-recovery-data) · [How it works](#how-it-works)
@@ -24,6 +24,9 @@ downloads are for developers. If a package is unavailable, you can
 - **Linux x86-64** users need the tarball and `SHA256SUMS` together.
   Follow [Linux terminal setup](#linux-terminal-setup), then return to
   [Prepare your files](#prepare-your-files).
+- **Compact Disc Player** is a separate [optional Windows download](PLAYER.md).
+  It plays supported archives. The example below includes an SBI file,
+  so use Extract for that disc.
 
 ### Windows desktop setup
 
@@ -314,7 +317,9 @@ cda extract Game.cdlas RestoredDisc2 --disc 2 --dat catalog.dat
 
 To keep discs separate, create a playlist instead. Choose either archives
 beside the playlist or DAT-listed CUEs in immediate subfolders. Keep the
-relative paths intact. Direct CDLA playback needs a [custom reader](../sdk/README.md).
+relative paths intact. To change discs in [Compact Disc Player](PLAYER.md#change-discs-and-keep-saves),
+open the CDLAS set. Other emulators need a [CDLA reader](../sdk/README.md)
+for direct archive playback.
 
 ```bash
 cda playlist Archives.m3u Disc1.cdla Disc2.cdla --dat catalog.dat
