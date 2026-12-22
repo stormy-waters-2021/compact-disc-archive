@@ -21,7 +21,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);*.ps1;packages.lock.json;README.txt;bridge/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <!-- Keep the portable smoke test independent of the build tree. -->
     <EmbeddedResource Include="../tests/fixtures/one.cdla;../tests/fixtures/pair.cdlas;../tests/fixtures/single.cdlap;../tests/fixtures/discs.dat"
                       LogicalName="Smoke.%(Filename)%(Extension)" />
